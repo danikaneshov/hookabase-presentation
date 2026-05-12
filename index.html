@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HookaBase — Презентация платформы</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            950: '#020617',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; background-color: #020617; color: #f8fafc; }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .glow-blue {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(59, 130, 246, 0.3);
+            filter: blur(100px);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .glow-purple {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(168, 85, 247, 0.2);
+            filter: blur(100px);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        /* Phone Mockup */
+        .phone-mockup {
+            width: 320px;
+            height: 650px;
+            border-radius: 40px;
+            border: 8px solid #1e293b;
+            background: #0f172a;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 25px;
+            background: #1e293b;
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 16px;
+            z-index: 10;
+        }
+
+        /* Desktop Mockup */
+        .desktop-mockup {
+            width: 100%;
+            max-width: 800px;
+            height: 500px;
+            border-radius: 16px;
+            border: 2px solid #1e293b;
+            background: #0f172a;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .desktop-header {
+            height: 40px;
+            background: #1e293b;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            gap: 6px;
+        }
+        .desktop-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-blue-500/30">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 glass border-b-0 border-white/10">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center font-bold text-white shadow-lg shadow-blue-500/20">H</div>
+                <span class="text-xl font-black tracking-tighter text-white">HookaBase<span class="text-blue-500">.</span></span>
+            </div>
+            <div class="flex gap-4">
+                <a href="#features" class="hidden md:flex items-center text-sm font-medium text-slate-300 hover:text-white transition-colors">Функционал</a>
+                <a href="https://admin-hookabase.vercel.app/demo" target="_blank" class="flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-500 rounded-xl text-sm font-bold text-white transition-all shadow-[0_0_20px_rgba(37,99,235,0.4)]">
+                    <i class="ph-bold ph-play"></i> Открыть Демо
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex flex-col items-center justify-center px-6 text-center pt-20">
+        <div class="glow-blue top-0 left-[-10%]"></div>
+        <div class="glow-purple bottom-0 right-[-10%]"></div>
+        
+        <div class="mb-8 mt-10">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-blue-400 text-sm font-bold uppercase tracking-widest mb-6">
+                <i class="ph-fill ph-rocket-launch"></i> Инновационная платформа 2026
+            </div>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight mb-6 leading-tight max-w-5xl mx-auto">
+                Два приложения.<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">Одна экосистема.</span>
+            </h1>
+            <p class="text-xl text-slate-400 max-w-3xl mx-auto font-medium leading-relaxed">
+                HookaBase — это специализированная CRM-система для кальянных клубов. Она мгновенно синхронизирует работу зала со складом и бухгалтерией, избавляя вас от Excel-таблиц, недостач и ручного расчета зарплат.
+            </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 mt-8 w-full sm:w-auto">
+            <a href="https://admin-hookabase.vercel.app/demo" target="_blank" class="w-full sm:w-auto px-8 py-4 bg-blue-600 hover:bg-blue-500 rounded-2xl font-bold text-white transition-all shadow-[0_0_30px_rgba(37,99,235,0.3)] flex justify-center items-center gap-2 text-lg">
+                <i class="ph-bold ph-mouse"></i> Пощупать Демо-режим
+            </a>
+            <a href="#employee" class="w-full sm:w-auto px-8 py-4 glass hover:bg-white/10 rounded-2xl font-bold text-white transition-all flex justify-center items-center gap-2 text-lg">
+                <i class="ph-bold ph-arrow-down"></i> Узнать подробнее
+            </a>
+        </div>
+        
+        <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto text-center border-t border-slate-800/50 pt-12">
+            <div>
+                <h4 class="text-4xl font-black text-white mb-2">0.1с</h4>
+                <p class="text-slate-500 text-sm font-medium">Скорость синхронизации</p>
+            </div>
+            <div>
+                <h4 class="text-4xl font-black text-white mb-2">100%</h4>
+                <p class="text-slate-500 text-sm font-medium">Точность расчета ЗП</p>
+            </div>
+            <div>
+                <h4 class="text-4xl font-black text-white mb-2">PWA</h4>
+                <p class="text-slate-500 text-sm font-medium">Работает на iOS и Android</p>
+            </div>
+            <div>
+                <h4 class="text-4xl font-black text-white mb-2">24/7</h4>
+                <p class="text-slate-500 text-sm font-medium">Доступ к аналитике</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Employee Section -->
+    <section id="employee" class="relative py-32 px-6 border-t border-slate-800/50">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            
+            <!-- Phone UI Mockup -->
+            <div class="flex justify-center relative">
+                <div class="glow-purple absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+                <div class="phone-mockup">
+                    <div class="phone-notch"></div>
+                    <!-- App Content -->
+                    <div class="p-6 pt-12 flex flex-col h-full">
+                        <div class="flex justify-between items-center mb-8">
+                            <div>
+                                <p class="text-slate-400 text-xs">Рабочая смена</p>
+                                <h3 class="font-bold text-lg">Алихан</h3>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center">
+                                <i class="ph ph-user text-slate-400"></i>
+                            </div>
+                        </div>
+
+                        <div class="glass p-5 rounded-2xl mb-4 text-center">
+                            <p class="text-slate-400 text-sm mb-1">Продано за смену</p>
+                            <h2 class="text-4xl font-black text-blue-400">14 чашек</h2>
+                        </div>
+
+                        <div class="glass p-5 rounded-2xl mb-8">
+                            <p class="text-slate-400 text-sm mb-1">Зарплата сейчас</p>
+                            <h2 class="text-2xl font-black text-emerald-400">8 500 ₸</h2>
+                            <div class="flex justify-between text-xs text-slate-500 mt-2">
+                                <span>Выход: 3000 ₸</span>
+                                <span>+ % с бара</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-auto">
+                            <button class="w-full bg-blue-600 rounded-2xl py-5 text-xl font-black shadow-[0_0_20px_rgba(37,99,235,0.4)] flex items-center justify-center gap-2">
+                                <i class="ph-bold ph-plus"></i> Пробить чашку
+                            </button>
+                            <button class="w-full mt-3 bg-red-500/10 text-red-400 rounded-2xl py-4 font-bold border border-red-500/20">
+                                Завершить смену
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-blue-500/10 text-blue-400 font-bold text-sm mb-4">
+                    <i class="ph-fill ph-device-mobile"></i> Приложение сотрудника
+                </div>
+                <h2 class="text-4xl font-black mb-6">Интерфейс, который не отвлекает от работы.</h2>
+                <p class="text-lg text-slate-400 mb-8">Мы убрали всё лишнее. Кальянщику не нужно учиться работать в системе — всё интуитивно понятно с первых секунд.</p>
+                
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-slate-800 flex items-center justify-center shrink-0">
+                            <i class="ph-fill ph-password text-blue-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">Вход по PIN-коду</h4>
+                            <p class="text-slate-400 text-sm">Никаких логинов и паролей. Один планшет на всех — сотрудник вводит 4 цифры и попадает в свой профиль.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-slate-800 flex items-center justify-center shrink-0">
+                            <i class="ph-fill ph-cursor-click text-emerald-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">Учет в 1 клик</h4>
+                            <p class="text-slate-400 text-sm">Пробитие чашки занимает долю секунды. Нажал кнопку — чашка ушла в базу, а ЗП обновилась.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-slate-800 flex items-center justify-center shrink-0">
+                            <i class="ph-fill ph-wallet text-purple-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">Прозрачная мотивация</h4>
+                            <p class="text-slate-400 text-sm">Сотрудник видит свою зарплату в реальном времени. Это повышает продажи (сотрудник видит, как растет его доход с каждой чашкой) и снимает вопросы к админу в конце месяца.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-slate-800 flex items-center justify-center shrink-0">
+                            <i class="ph-fill ph-clock text-orange-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">История смен</h4>
+                            <p class="text-slate-400 text-sm">Сотрудник может в любой момент посмотреть свою историю за прошлые дни: сколько заработал, сколько чашек отдал.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Admin Section -->
+    <section id="admin" class="relative py-32 px-6 border-t border-slate-800/50 bg-slate-900/30">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            
+            <!-- Description -->
+            <div class="order-2 lg:order-1">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-purple-500/10 text-purple-400 font-bold text-sm mb-4">
+                    <i class="ph-fill ph-laptop"></i> Панель Владельца
+                </div>
+                <h2 class="text-4xl font-black mb-6">Полный контроль бизнеса в вашем кармане.</h2>
+                <p class="text-lg text-slate-400 mb-8">Больше никаких Excel таблиц и записей в блокноте. Аналитика, ЗП, склад — всё считается автоматически.</p>
+                
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-slate-800 flex items-center justify-center shrink-0">
+                            <i class="ph-fill ph-chart-line-up text-blue-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">Дашборд в реальном времени</h4>
+                            <p class="text-slate-400 text-sm">Смотрите выручку, количество чашек и активные смены с любой точки мира. Графики строятся сами.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-slate-800 flex items-center justify-center shrink-0">
+                            <i class="ph-fill ph-users-three text-emerald-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">Гибкие настройки зарплат</h4>
+                            <p class="text-slate-400 text-sm">Назначайте базовый оклад, процент с чашек или % с бара индивидуально для каждого сотрудника.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-slate-800 flex items-center justify-center shrink-0">
+                            <i class="ph-fill ph-package text-orange-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-1">Умный складской учет</h4>
+                            <p class="text-slate-400 text-sm">Задайте тех. карту (например, 20г на чашку), и при пробитии чашки табак спишется со склада автоматически.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desktop UI Mockup -->
+            <div class="flex justify-center relative order-1 lg:order-2">
+                <div class="glow-blue absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+                <div class="desktop-mockup flex flex-col">
+                    <div class="desktop-header">
+                        <div class="desktop-dot bg-red-500"></div>
+                        <div class="desktop-dot bg-yellow-500"></div>
+                        <div class="desktop-dot bg-green-500"></div>
+                        <div class="ml-4 text-xs text-slate-500 font-medium">hookabase.com/admin</div>
+                    </div>
+                    <!-- App Content -->
+                    <div class="flex-1 flex bg-[#0f172a]">
+                        <!-- Sidebar -->
+                        <div class="w-48 border-r border-slate-800 p-4">
+                            <div class="flex items-center gap-2 mb-8">
+                                <div class="w-6 h-6 bg-blue-600 rounded"></div>
+                                <span class="font-bold text-sm">Lounge 1</span>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="bg-blue-600/20 text-blue-400 text-xs font-bold p-2 rounded-lg flex items-center gap-2"><i class="ph-fill ph-squares-four"></i> Дашборд</div>
+                                <div class="text-slate-500 text-xs font-medium p-2 flex items-center gap-2"><i class="ph-fill ph-users"></i> Персонал</div>
+                                <div class="text-slate-500 text-xs font-medium p-2 flex items-center gap-2"><i class="ph-fill ph-package"></i> Склад</div>
+                                <div class="text-slate-500 text-xs font-medium p-2 flex items-center gap-2"><i class="ph-fill ph-wallet"></i> Финансы</div>
+                            </div>
+                        </div>
+                        <!-- Main Content -->
+                        <div class="flex-1 p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-xl font-bold">Обзор</h3>
+                                <div class="bg-emerald-500/10 text-emerald-400 text-xs px-2 py-1 rounded border border-emerald-500/20">Сегодня</div>
+                            </div>
+                            <!-- Cards -->
+                            <div class="grid grid-cols-3 gap-4 mb-6">
+                                <div class="glass p-4 rounded-xl">
+                                    <p class="text-slate-500 text-[10px] uppercase tracking-wider mb-1">Выручка</p>
+                                    <p class="text-xl font-black">125 000 ₸</p>
+                                </div>
+                                <div class="glass p-4 rounded-xl">
+                                    <p class="text-slate-500 text-[10px] uppercase tracking-wider mb-1">Чашек</p>
+                                    <p class="text-xl font-black">42 шт</p>
+                                </div>
+                                <div class="glass p-4 rounded-xl">
+                                    <p class="text-slate-500 text-[10px] uppercase tracking-wider mb-1">ФОТ (Зарплаты)</p>
+                                    <p class="text-xl font-black text-red-400">- 22 500 ₸</p>
+                                </div>
+                            </div>
+                            <!-- Chart Area -->
+                            <div class="glass rounded-xl h-32 relative overflow-hidden flex items-end">
+                                <div class="absolute bottom-0 w-full h-24 bg-gradient-to-t from-blue-600/20 to-transparent"></div>
+                                <svg class="w-full h-16" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                    <path d="M0,100 L0,50 Q25,20 50,60 T100,30 L100,100 Z" fill="rgba(59, 130, 246, 0.2)" stroke="#3b82f6" stroke-width="2"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Multi-Tenant Section -->
+    <section class="relative py-32 px-6 border-t border-slate-800/50">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 font-bold text-sm mb-6">
+                <i class="ph-fill ph-buildings"></i> Управление сетью
+            </div>
+            <h2 class="text-4xl font-black mb-6">Масштабируйте бизнес легко</h2>
+            <p class="text-lg text-slate-400 mb-12 max-w-2xl mx-auto">
+                У вас несколько заведений? HookaBase поддерживает мульти-аккаунт. Управляйте всеми точками из одного окна. Переключайтесь между заведениями в один клик. Каждая точка имеет свою изолированную базу сотрудников, склад и финансовую статистику.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                <div class="glass p-8 rounded-3xl">
+                    <h4 class="font-bold text-xl mb-3 text-white">Суперадмин-панель</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">Специальный уровень доступа для владельца сети. Создавайте новые точки, генерируйте секретные ключи для подключения планшетов на местах и управляйте глобальными ролями.</p>
+                </div>
+                <div class="glass p-8 rounded-3xl">
+                    <h4 class="font-bold text-xl mb-3 text-white">Индивидуальные настройки</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed">В одном филиале ЗП 3000₸ + 10% с бара, в другом — 5000₸ без процента. Настраивайте финансовые правила, маржинальность и нормы расхода табака индивидуально для каждой точки.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 px-6 border-t border-slate-800/50 text-center relative bg-blue-900/10">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-black mb-6">Готовы увидеть это вживую?</h2>
+            <p class="text-xl text-slate-400 mb-10">
+                Мы подготовили интерактивную демо-версию админки. Она заполнена реалистичными графиками, сотрудниками и сменами, чтобы вы могли оценить все возможности прямо сейчас. Никакой регистрации.
+            </p>
+            <a href="https://admin-hookabase.vercel.app/demo" target="_blank" class="inline-flex items-center gap-3 px-10 py-5 bg-white text-slate-900 hover:bg-slate-200 rounded-2xl font-black text-xl transition-all shadow-[0_0_40px_rgba(255,255,255,0.2)] hover:-translate-y-1">
+                <i class="ph-fill ph-play-circle text-blue-600 text-3xl"></i> Запустить Демо
+            </a>
+        </div>
+    </section>
+
+    <!-- Sync Section -->
+    <section class="py-24 px-6 border-t border-slate-800/50 text-center relative">
+        <div class="max-w-4xl mx-auto glass p-12 rounded-[40px] relative overflow-hidden">
+            <div class="glow-blue absolute top-0 left-1/2 -translate-x-1/2 opacity-50"></div>
+            <i class="ph-fill ph-arrows-left-right text-6xl text-white mb-6"></i>
+            <h2 class="text-3xl font-black mb-4">Бесшовная синхронизация</h2>
+            <p class="text-slate-400 text-lg">
+                Когда сотрудник нажимает кнопку в своем приложении, данные обновляются в панели администратора за <span class="text-white font-bold">0.1 секунды</span> без перезагрузки страницы. Это магия WebSockets.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 text-center text-slate-600 text-sm border-t border-slate-800">
+        &copy; 2026 HookaBase. Презентационный материал.
+    </footer>
+
+</body>
+</html>
